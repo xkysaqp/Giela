@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/home", "destination": "/index.html" },
+    { "source": "/index", "destination": "/index.html" },
+    { "source": "/discography", "destination": "/discografia.html" },
+    { "source": "/discografia", "destination": "/discografia.html" },
+    { "source": "/archives", "destination": "/archives.html" },
+    { "source": "/biography", "destination": "/biografia.html" },
+    { "source": "/biografia", "destination": "/biografia.html" },
+    { "source": "/contact", "destination": "/contato.html" },
+    { "source": "/contato", "destination": "/contato.html" },
+    { "source": "/sucess", "destination": "/sucesso.html" },
+    { "source": "/sucesso", "destination": "/sucesso.html" }
+  ]
+}

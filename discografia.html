@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>archive lilgiela33 - discografia</title>
+  <link rel="icon" href="assets/imgs/favicon.png">
+  <link rel="stylesheet" href="336999/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://open.spotify.com">
+  <link rel="preconnect" href="https://i.scdn.co">
+  <link rel="preconnect" href="https://embed.spotify.com">
+  <meta name="description" content="Discografia de lilgiela33: álbuns, EPs e singles (apenas lançamentos onde lilgiela33 é artista principal), com embeds e links oficiais." />
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+  <link rel="canonical" href="https://lilgiela33.org/discografia">
+  <meta property="og:title" content="Discografia — lilgiela33">
+  <meta property="og:description" content="álbuns, eps e singles de lilgiela33.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lilgiela33.org/discografia">
+  <meta property="og:image" content="https://lilgiela33.org/assets/imgs/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Discografia — lilgiela33">
+  <meta name="twitter:description" content="álbuns, eps e singles de lilgiela33.">
+  <meta name="twitter:image" content="https://lilgiela33.org/assets/imgs/share.png">
+</head>
+
+<body>
+  <canvas id="snow"></canvas>
+  <header>
+    <h1 class="logo">archive lilgiela33</h1>
+<nav>
+  <button class="navbtn" onclick="window.location='/'">homeㅤ</button>
+  <button class="navbtn" onclick="window.location='/discografia'">discografiaㅤ</button>
+  <button class="navbtn" onclick="window.location='/biografia'">biografiaㅤ</button>
+</nav>
+  </header>
+
+  <section class="section">
+    <h2>álbuns & eps</h2>
+    <p class="subtext">
+      projetos completos
+    </p>
+
+    <div id="albums" class="grid"></div>
+  </section>
+
+  <section class="section">
+    <h2>singles</h2>
+    <p class="subtext">
+      lançamentos soltos
+    </p>
+
+    <div id="singles" class="grid"></div>
+  </section>
+
+  <footer>
+    <p>© 2026 archive lilgiela33</p>
+    <span>by giela061</span>
+  <a href="mailto:contact@lilgiela33.org" class="footer-link">
+    contact@lilgiela33.org
+  </a>
+  </footer>
+
+  <script>
+    const releases = [
+
+      /* SINGLES */
+      "track/3Kj9NvkBEHUXobIWjzX6xX",
+      "track/3I11gv1vwQX0f7m2qmMksG",
+      "track/4JdzhZ9Pw87CQyXPOyY7c7",
+      "track/7gWDYf9rmyRdl858HM5SL4",
+      "track/06BGrHc4dx7bX9y45sqlf8",
+      "track/0yRZXhFcrKVMVjAUbVvEQe",
+      "track/1k3X0ijJcQ868BI6FKSqek",
+      "track/6mrAPDc37o60coIdJl7O04",
+      "track/4AlqnWgyrAZgsRGjtiIgBd",
+      "track/2e8i0L4QbkICkP0xawPCyI",
+      "track/2AOoui1cfpqdQiMclJGtqa",
+      "track/28Y6K311E2X4Ma6eyu1iCD",
+      "track/1li6GXV5fx7k5NR9q4myVW",
+
+      /* ALBUNS / EPS */
+      "album/5haB6aQktGFZA2UR15qx0d",
+      "album/0ilIRaw5nxPdV0m7OC5DT3",
+      "album/2csaTaYxGnkwcVa6wS25aV",
+      "album/0Fu6y7CgQ03X0k0Qq6ZIKX",
+      "album/5pvI0RSJocBmLiuPSX694h"
+    ];
+
+    const albumsContainer = document.getElementById("albums");
+    const singlesContainer = document.getElementById("singles");
+
+    releases.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      card.innerHTML = `
+        <iframe style="border-radius:12px"
+          src="https://open.spotify.com/embed/${item}"
+          width="100%"
+          height="${item.includes("track") ? "240" : "380"}"
+          loading="lazy"
+          frameborder="0"
+          allow="encrypted-media">
+        </iframe>
+      `;
+
+      if (item.includes("album")) {
+        albumsContainer.appendChild(card);
+      } else {
+        singlesContainer.appendChild(card);
+      }
+    });
+  </script>
+  <!-- Alert -->
+  <div id="footerAlert" class="footer-alert">
+    copied to clipboard.
+  </div>
+   <!-- <a href="https://merch.lilgiela33.org" target="_blank" class="merch-link">
+    merch available → support the archive
+  </a> -->
+</footer>
+    <script src="336999/script.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

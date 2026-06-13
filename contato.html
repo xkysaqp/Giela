@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>archives lilgiela33 - contato</title>
+
+  <link rel="stylesheet" href="336999/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500&display=swap" rel="stylesheet">
+</head>
+
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+
+<div class="email-corner">
+  <p>send without limits:</p>
+
+  <span id="copyEmail">
+    archive@lilgiela33.org
+  </span>
+
+  <div id="copyAlert">copied to clipboard.</div>
+</div>
+
+<body>
+  <div class="overlay"></div>
+  <canvas id="snow"></canvas>
+
+  <header>
+    <h1 class="logo">contato</h1>
+    
+    <!-- Hamburger button (mobile only) -->
+  <div class="hamburger" id="hamburger">
+    ☰
+  </div>
+
+<nav>
+  <button class="navbtn" onclick="window.location='/index'">homeㅤ</button>
+  <button class="navbtn" onclick="window.location='/discografia'">discografiaㅤ</button>
+  <button class="navbtn" onclick="window.location='/biografia'">biografiaㅤ</button>
+  <button class="navbtn" onclick="window.location='/archives'">archivesㅤ</button>
+  <button class="navbtn" onclick="window.location='/contato'">contato</button>
+</nav>
+  </header>
+
+  <section class="section">
+    <h2>manda algo pro arquivo</h2>
+    <p class="subtext">
+      sugestões, fotos, ideias, qualquer coisa pra adicionar no site.
+    </p>
+
+    <form 
+      action="https://formspree.io/f/mqeqoblo" 
+      method="POST"
+      enctype="multipart/form-data"
+      class="contact-form"
+    >
+
+      <label>seu nome</label>
+      <input type="text" name="nome" placeholder="anon ou real..." required>
+
+      <label>seu email</label>
+      <input type="email" name="email" placeholder="pra mim responder" required>
+
+      <label>mensagem</label>
+      <textarea name="mensagem" placeholder="manda sua ideia..." required></textarea>
+
+      <label>upload (somente fotos) *Opcional*</label>
+      <input 
+      type="file" 
+      name="arquivo"
+      accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+      multiple
+    >
+    <p class="mini">apenas imagens até 10mb.</p>
+
+      <div 
+        class="g-recaptcha"
+        data-sitekey="6LcRj1gsAAAAAHwsroSM-TH-QGGRwSHSM_XPMKF2"
+        data-callback="captchaLiberado"
+      ></div>
+
+      <button id="submitBtn" type="submit" disabled>
+        enviar
+      </button>
+    </form>
+  </section>
+
+    <p class="mini">
+      tudo vai direto pro dono do site.
+    </p>
+  </section>
+
+  <footer>
+    <p>© 2026 archive lilgiela33</p>
+    <span>by giela061</span>
+  <span id="footerEmail" class="footer-email">
+    contact@lilgiela33.org
+  </span>
+
+  <!-- Alert -->
+  <div id="footerAlert" class="footer-alert">
+    copied to clipboard.
+  </div>
+</footer>
+
+  <script>
+    function captchaLiberado() {
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = false;
+      btn.innerText = "enviar";
+      btn.style.opacity = "1";
+      btn.style.cursor = "pointer";
+    }
+
+    window.onload = () => {
+      const btn = document.getElementById("submitBtn");
+      btn.style.opacity = "0.4";
+      btn.style.cursor = "not-allowed";
+    };
+  </script>
+  
+<script>
+  const fileInput = document.querySelector("input[type='file']");
+
+  fileInput.addEventListener("change", function () {
+    const files = this.files;
+
+    if (!files.length) return;
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    const maxTotalSize = 10 * 1024 * 1024;
+
+    let totalSize = 0;
+
+    for (let file of files) {
+      if (!allowedTypes.includes(file.type)) {
+        alert("somente imagens: jpg, png, webp.");
+        this.value = "";
+        return;
+      }
+
+      totalSize += file.size;
+    }
+
+    if (totalSize > maxTotalSize) {
+      alert("total muito grande. máximo permitido: 10MB em fotos.");
+      this.value = "";
+      return;
+    }
+  });
+</script>
+
+  <script src="336999/script.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
